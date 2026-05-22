@@ -1,0 +1,29 @@
+name: CI/CD Data Pipeline
+
+on:
+  push
+    branches:
+     - main # Pipeline jalan otomatis setiap anda melakukan git push ke
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 1. Checkout Code
+      uses: action/checkout@v3
+
+    -name : Login ke Docker Hub
+    uses: docker/login-action@v2
+    with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        pasword: ${{ secrets.DOCKER_PASWORD }}
+
+    -name: 3. Build dan Push Image Ke Docker Hub
+    run:
+      # Menggunakan format Repo/Image_Name
+      # Ganti 'username_anda'dengan username Docker Hub asli Anda
+      DOCKER_REPO="username/analisis-data-app"
+
+      docker build -t $DOCKER_REPO:latest .
+      docker push $DOCKER_REPO:latest
